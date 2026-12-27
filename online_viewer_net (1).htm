@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something for You ♡</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            background: linear-gradient(
+                135deg,
+                #ffe4ec,
+                #ffb6c9,
+                #ff8fab,
+                #ffc2d1
+            );
+        }
+
+        /* Background glow */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: glow 5s ease-in-out infinite alternate;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 450px;
+            padding: 50px 30px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 10px 40px rgba(219, 112, 147, 0.25);
+            animation: appear 1.5s ease;
+        }
+
+        .heart {
+            font-size: 85px;
+            display: inline-block;
+            color: #ff4f87;
+            filter: drop-shadow(0 0 15px rgba(255, 20, 100, 0.45));
+            animation: heartbeat 1.4s infinite;
+        }
+
+        h1 {
+            margin-top: 25px;
+            color: #a83f65;
+            font-size: 30px;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            margin-top: 15px;
+            color: #9b4966;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .continue-btn {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 14px 30px;
+            color: white;
+            text-decoration: none;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #ff6f9f, #e75480);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(231, 84, 128, 0.3);
+            transition: 0.3s ease;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 8px 25px rgba(231, 84, 128, 0.5);
+            background: linear-gradient(135deg, #ff85ad, #e75480);
+        }
+
+        .continue-btn:active {
+            transform: scale(0.96);
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #a85b75;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* Floating hearts */
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.15);
+            }
+            40% {
+                transform: scale(1);
+            }
+            60% {
+                transform: scale(1.12);
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                transform: scale(0.9);
+                opacity: 0.5;
+            }
+            to {
+                transform: scale(1.2);
+                opacity: 0.9;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 22px;
+            }
+
+            .heart {
+                font-size: 75px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="heart">♥</div>
+
+        <h1>Something for You...</h1>
+
+        <p class="subtitle">
+            There's something I've been wanting<br>
+            to tell you for quite some time.
+            <br><br>
+            So, I made this little something<br>
+            just for you. ♡
+        </p>
+
+        <a
+            href="https://yashiro8899.github.io/For-you-my-love/"
+            class="continue-btn"
+        >
+            Continue to the Letter ♡
+        </a>
+
+        <p class="footer">
+            MADE WITH LOVE ♡
+        </p>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("floating-heart");
+
+            const hearts = ["♡", "♥", "💗", "💕"];
+            heart.innerHTML = hearts[
+                Math.floor(Math.random() * hearts.length)
+            ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 20) + "px";
+            heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 11000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+
+</body>
+</html>
